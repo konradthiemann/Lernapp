@@ -37,6 +37,7 @@ export function TypingTrainer({
   const [typed, setTyped] = useState("");
   const [typos, setTypos] = useState(0);
   const [shakeKey, setShakeKey] = useState(0);
+  const [focused, setFocused] = useState(true);
   const startRef = useRef<number | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const isKeywords = card.match === "keywords";
@@ -158,10 +159,20 @@ export function TypingTrainer({
   }
 
   return (
-    <div onClick={focus} className="cursor-text select-none">
+    <div
+      onClick={focus}
+      className={clsx(
+        "-mx-3 cursor-text select-none rounded-xl px-3 py-3 transition",
+        focused
+          ? "bg-surface/30 ring-2 ring-accent/40"
+          : "ring-2 ring-transparent",
+      )}
+    >
       <input
         ref={inputRef}
         onKeyDown={onKeyDown}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         value={typed}
         onChange={() => {}}
         inputMode="text"
@@ -176,7 +187,7 @@ export function TypingTrainer({
       {isKeywords ? (
         <div className="font-mono text-3xl leading-relaxed tracking-tight">
           <span>{typed.length ? typed : " "}</span>
-          <Caret />
+          {focused && <Caret />}
         </div>
       ) : (
         <div
@@ -188,7 +199,7 @@ export function TypingTrainer({
         >
           {cells.map((c, i) => (
             <span key={i} className="relative inline-flex">
-              {i === caretPos && <Caret />}
+              {focused && i === caretPos && <Caret />}
               <span
                 className={clsx(
                   c.state === "correct" && "text-correct",
@@ -200,7 +211,13 @@ export function TypingTrainer({
               </span>
             </span>
           ))}
-          {caretPos >= cells.length && <Caret />}
+          {focused && caretPos >= cells.length && <Caret />}
+        </div>
+      )}
+
+      {!focused && (
+        <div className="mt-4 text-sm text-accent">
+          ⏸ Eingabe pausiert – klicke, um weiterzutippen
         </div>
       )}
 

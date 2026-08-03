@@ -19,6 +19,10 @@ export interface Settings {
   strictMode: boolean;
   /** Bei fehlerfrei komplett getippter Antwort automatisch bestätigen. */
   autoAdvance: boolean;
+  /** Terminierungs-Algorithmus. */
+  scheduler: "fsrs" | "sm2";
+  /** FSRS: gewünschte Behaltensrate (0..1). */
+  desiredRetention: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -27,6 +31,8 @@ export const DEFAULT_SETTINGS: Settings = {
   showSkeleton: true,
   strictMode: false, // evidenzbasierter Default: keine künstliche Reibung
   autoAdvance: false,
+  scheduler: "fsrs", // state-of-the-art als Default
+  desiredRetention: 0.9,
 };
 
 export interface Persisted {
