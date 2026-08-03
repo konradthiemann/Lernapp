@@ -65,7 +65,8 @@ export function SessionRunner({ deck }: { deck: Deck }) {
   const doGrade = useCallback(
     (grade: Grade) => {
       if (!current || !last) return;
-      const effectiveCorrect = last.result.correct || markedKnown;
+      const effectiveCorrect =
+        !last.gaveUp && (last.result.correct || markedKnown);
       rate(current, grade, {
         correct: effectiveCorrect,
         typos: last.typos,
@@ -97,7 +98,8 @@ export function SessionRunner({ deck }: { deck: Deck }) {
   );
 
   // Tastatur im Feedback: 1–4 = Bewertung, Enter = Vorschlag.
-  const suggested: Grade = last?.result.correct || markedKnown ? "good" : "again";
+  const suggested: Grade =
+    !last?.gaveUp && (last?.result.correct || markedKnown) ? "good" : "again";
   useEffect(() => {
     if (phase !== "feedback") return;
     const onKey = (e: KeyboardEvent) => {
@@ -246,8 +248,9 @@ function Feedback({
   suggested: Grade;
   onGrade: (g: Grade) => void;
 }) {
-  const correct = last.result.correct || markedKnown;
-  const nearMiss = !last.result.correct && last.result.nearMiss;
+  const correct = !last.gaveUp && (last.result.correct || markedKnown);
+  const nearMiss =
+    !last.gaveUp && !last.result.correct && last.result.nearMiss;
 
   return (
     <div>
@@ -256,25 +259,47 @@ function Feedback({
           "rounded-xl border p-5",
           correct
             ? "border-correct/40 bg-correct/10"
-            : nearMiss
-              ? "border-accent/40 bg-accent/10"
-              : "border-error/40 bg-error/10",
+            : last.gaveUp
+              ? "border-border bg-surface2/50"
+              : nearMiss
+                ? "border-accent/40 bg-accent/10"
+                : "border-error/40 bg-error/10",
         )}
       >
         <div
           className={clsx(
             "text-sm font-semibold",
-            correct ? "text-correct" : nearMiss ? "text-accent" : "text-error",
+            correct
+              ? "text-correct"
+              : last.gaveUp
+                ? "text-sub"
+                : nearMiss
+                  ? "text-accent"
+                  : "text-error",
           )}
         >
           {correct
             ? "✓ Richtig"
-            : nearMiss
-              ? "≈ Fast — nur ein kleiner Vertipper"
-              : "✗ Nicht korrekt"}
+            : last.gaveUp
+              ? "→ Antwort angezeigt"
+              : nearMiss
+                ? "≈ Fast — nur ein kleiner Vertipper"
+                : "✗ Nicht korrekt"}
         </div>
 
-        <div className="mt-3 font-mono text-2xl text-text">{card.answer}</div>
+        {!correct && (
+          <div className="mt-3 text-xs uppercase tracking-widest text-muted">
+            Richtige Antwort
+          </div>
+        )}
+        <div
+          className={clsx(
+            "font-mono text-2xl text-text",
+            correct ? "mt-3" : "mt-1",
+          )}
+        >
+          {card.answer}
+        </div>
 
         {!correct && last.input.trim() !== "" && (
           <div className="mt-1 font-mono text-sm text-muted">
