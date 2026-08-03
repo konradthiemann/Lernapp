@@ -6,12 +6,16 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Deployed on Railway](https://img.shields.io/badge/Deployed%20on-Railway-0B0D0E?logo=railway&logoColor=white)](https://railway.com)
 
+![Tipp-Session: die Antwort wird im 10-Finger-System eingetippt und Zeichen für Zeichen geprüft](docs/screenshot-tippen.png)
+
 Karteikarten-Lernapp mit Monkeytype-artigem 10-Finger-Tippen. Du rufst jede
 Antwort aktiv ab und tippst sie aus — das kombiniert **aktives Abrufen** und den
 **Generation-Effekt** mit **Spaced Repetition**. Lerninhalte kommen als **JSON**.
 
 Erste Inhalte: **IServ** (Unternehmen, Plattform, Mobilgeräteverwaltung) +
 allgemeines **MDM-/UEM-Fachwissen** — 130 Lernkarten.
+
+![Übersicht: Decks nach Kategorie mit Fortschritt und Lern-Statistik](docs/screenshot-uebersicht.png)
 
 > Ausführlicher Plan (Idee → Umsetzung → Deployment): **[PLAN.md](PLAN.md)**
 > Belege & Quellen: [docs/lernwissenschaft.md](docs/lernwissenschaft.md) ·
