@@ -12,6 +12,8 @@ export interface TypingResult {
   typos: number;
   wpm: number;
   ms: number;
+  /** true, wenn der Nutzer aufgegeben und die Antwort angezeigt hat. */
+  gaveUp: boolean;
 }
 
 function eq(a: string | undefined, b: string | undefined, cs: boolean): boolean {
@@ -45,12 +47,12 @@ export function TypingTrainer({
   }, [focus]);
 
   const submitWith = useCallback(
-    (value: string) => {
+    (value: string, gaveUp = false) => {
       const result: MatchResult = evaluateAnswer(value, card);
       const ms = startRef.current ? Date.now() - startRef.current : 0;
       const wpm =
         ms > 0 ? Math.round(value.length / 5 / (ms / 60000)) : 0;
-      onComplete({ input: value, result, typos, wpm, ms });
+      onComplete({ input: value, result, typos, wpm, ms, gaveUp });
     },
     [card, onComplete, typos],
   );
@@ -79,6 +81,12 @@ export function TypingTrainer({
       if (key === "Backspace") {
         e.preventDefault();
         setTyped((t) => t.slice(0, -1));
+        return;
+      }
+      if (key === "Escape") {
+        // Aufgeben: richtige Antwort anzeigen (wird als nicht gewusst gewertet)
+        e.preventDefault();
+        submitWith(typed, true);
         return;
       }
       if (key.length !== 1) return; // Pfeile, Shift etc. ignorieren
@@ -208,6 +216,18 @@ export function TypingTrainer({
         {isKeywords && <span className="text-sub">Stichwörter tippen (Reihenfolge egal)</span>}
         {typos > 0 && <span className="text-error">{typos} Vertipper</span>}
       </div>
+
+      <button
+        type="button"
+        onClick={(e) => {
+          e.stopPropagation();
+          submitWith(typed, true);
+        }}
+        className="mt-4 block text-sm text-muted underline hover:text-sub"
+      >
+        Weiß nicht – Antwort zeigen{" "}
+        <kbd className="rounded bg-surface2 px-1.5 py-0.5 text-xs">Esc</kbd>
+      </button>
     </div>
   );
 }
