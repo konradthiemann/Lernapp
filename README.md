@@ -6,6 +6,9 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Deployed on Railway](https://img.shields.io/badge/Deployed%20on-Railway-0B0D0E?logo=railway&logoColor=white)](https://railway.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-brightgreen.svg)](LICENSE)
+[![Docs](https://img.shields.io/badge/Docs-Starlight-blueviolet?logo=astro&logoColor=white)](https://konradthiemann.github.io/Lernapp/)
+
+📖 **Dokumentation:** <https://konradthiemann.github.io/Lernapp/> · 🌐 **Live-App:** <https://lernapp-production-1a76.up.railway.app>
 
 ![Tipp-Session: die Antwort wird im 10-Finger-System eingetippt und Zeichen für Zeichen geprüft](docs/screenshot-tippen.png)
 
