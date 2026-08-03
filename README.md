@@ -5,6 +5,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Deployed on Railway](https://img.shields.io/badge/Deployed%20on-Railway-0B0D0E?logo=railway&logoColor=white)](https://railway.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-brightgreen.svg)](LICENSE)
 
 ![Tipp-Session: die Antwort wird im 10-Finger-System eingetippt und Zeichen für Zeichen geprüft](docs/screenshot-tippen.png)
 
@@ -57,6 +58,10 @@ docs/        # Recherche & Quellen
 ```
 
 ## Railway-Deployment
-Repo zu GitHub pushen → Railway „Deploy from GitHub repo". Next.js wird
-automatisch erkannt (Build `npm run build`, Start `npm start`, Node aus
-`.nvmrc`). Domain generieren. Details in [PLAN.md](PLAN.md) §7.
+**Live:** https://lernapp-production-1a76.up.railway.app — GitHub-verbunden, jeder
+Push auf `main` deployt automatisch (Nixpacks erkennt Next.js: Build
+`npm run build`, Start `npm start`, Node aus `.nvmrc`). Neu aufsetzen: siehe
+[PLAN.md](PLAN.md) §7.
+
+## Lizenz
+[MIT](LICENSE) © 2026 Konrad Thiemann
