@@ -1,0 +1,52 @@
+# ⌨️ Tippkartei
+
+Karteikarten-Lernapp mit Monkeytype-artigem 10-Finger-Tippen. Du rufst jede
+Antwort aktiv ab und tippst sie aus — das kombiniert **aktives Abrufen** und den
+**Generation-Effekt** mit **Spaced Repetition**. Lerninhalte kommen als **JSON**.
+
+Erste Inhalte: **IServ** (Unternehmen, Plattform, Mobilgeräteverwaltung) +
+allgemeines **MDM-/UEM-Fachwissen** — 130 Lernkarten.
+
+> Ausführlicher Plan (Idee → Umsetzung → Deployment): **[PLAN.md](PLAN.md)**
+> Belege & Quellen: [docs/lernwissenschaft.md](docs/lernwissenschaft.md) ·
+> [docs/iserv-fakten.md](docs/iserv-fakten.md)
+
+## Tech Stack
+Next.js 14 (App Router) · TypeScript (strict) · Tailwind CSS · Zod · Node 22.
+Fortschritt clientseitig in `localStorage` (keine DB in v1). Deploybar auf
+Railway wie die Doewe-App (reiner Node-Dienst).
+
+## Lokal starten
+```bash
+nvm use          # Node 22.14.0 (aus .nvmrc)
+npm install
+npm run dev      # http://localhost:3000
+```
+
+## Skripte
+```bash
+npm run build            # Produktions-Build + Typecheck
+npm run typecheck        # nur TypeScript
+npm run lint             # ESLint (next lint)
+npm run validate:decks   # alle Decks in public/decks prüfen
+```
+
+## Eigene Lerninhalte (JSON)
+Über „＋ Deck importieren" auf der Startseite (Textfeld oder Datei) oder als
+Datei in `public/decks/` + Eintrag in `public/decks/index.json`. Format & Regeln:
+siehe [PLAN.md](PLAN.md) §5. Wichtig: **Antworten kurz & tippbar** halten
+(Zahl/Begriff/1–4 Wörter); Mehrteiliges über `"match": "keywords"`.
+
+## Struktur
+```
+app/         # Seiten (Lernen, Statistik, Wissenschaft) + Layout
+components/  # TypingTrainer, SessionRunner, DeckCard, …
+lib/         # types, schema (Zod), matching, srs (SM-2), session, stats, storage, store
+public/decks # mitgelieferte JSON-Decks + index.json
+docs/        # Recherche & Quellen
+```
+
+## Railway-Deployment
+Repo zu GitHub pushen → Railway „Deploy from GitHub repo". Next.js wird
+automatisch erkannt (Build `npm run build`, Start `npm start`, Node aus
+`.nvmrc`). Domain generieren. Details in [PLAN.md](PLAN.md) §7.

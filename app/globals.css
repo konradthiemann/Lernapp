@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  @apply bg-bg text-text;
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+
+/* Blinkender Caret für die Tipp-Eingabe (Monkeytype-Stil) */
+@keyframes caretBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  @apply inline-block w-[2px] -mb-1 bg-accent;
+  animation: caretBlink 1s steps(1) infinite;
+}
+
+/* Sanftes Aufleuchten bei Fehler */
+@keyframes shake {
+  10%,
+  90% {
+    transform: translateX(-1px);
+  }
+  20%,
+  80% {
+    transform: translateX(2px);
+  }
+  30%,
+  50%,
+  70% {
+    transform: translateX(-3px);
+  }
+  40%,
+  60% {
+    transform: translateX(3px);
+  }
+}
+
+.shake {
+  animation: shake 0.35s;
+}

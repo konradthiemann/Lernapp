@@ -1,0 +1,32 @@
+{
+  "decks": [
+    {
+      "id": "iserv-unternehmen",
+      "file": "iserv-unternehmen.json",
+      "name": "IServ — Unternehmen & Geschichte",
+      "description": "Ursprung, Gründung, Rechtsform, Standorte und Kennzahlen der IServ GmbH.",
+      "category": "IServ"
+    },
+    {
+      "id": "iserv-plattform",
+      "file": "iserv-plattform.json",
+      "name": "IServ — Plattform & Module",
+      "description": "Technische Basis, Betriebsmodelle, Zugänge und Module der IServ-Schulplattform.",
+      "category": "IServ"
+    },
+    {
+      "id": "iserv-mdm",
+      "file": "iserv-mdm.json",
+      "name": "IServ — Mobilgeräteverwaltung (MDM)",
+      "description": "Technischer Kern des IServ-MDM: Apple-only, Enrollment/DEP, APNs, Profile, VPP, Fernaktionen, Shared iPad und Prüfungsmodus.",
+      "category": "IServ"
+    },
+    {
+      "id": "mdm-fachwissen",
+      "file": "mdm-fachwissen.json",
+      "name": "MDM-/UEM-Fachwissen (allgemein)",
+      "description": "Herstellerunabhängiges Grundwissen zu MDM, EMM, UEM, Apple/Android/Windows-Enrollment, Zertifikaten und DSGVO.",
+      "category": "MDM-Fachwissen"
+    }
+  ]
+}
