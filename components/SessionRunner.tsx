@@ -6,7 +6,7 @@ import { clsx } from "clsx";
 import { TypingTrainer, type TypingResult } from "./TypingTrainer";
 import { useLearning } from "@/lib/store";
 import { buildQueue } from "@/lib/session";
-import { newCardState, previewIntervals, schedule } from "@/lib/srs";
+import { newCardState, previewCard, scheduleCard } from "@/lib/scheduler";
 import type { Card, Deck, Grade } from "@/lib/types";
 
 type Phase = "typing" | "feedback" | "done";
@@ -52,8 +52,8 @@ export function SessionRunner({ deck }: { deck: Deck }) {
     [current?.id],
   );
   const previews = useMemo(
-    () => previewIntervals(prevState),
-    [prevState],
+    () => previewCard(prevState, settings),
+    [prevState, settings],
   );
 
   const onComplete = useCallback((r: TypingResult) => {
@@ -81,7 +81,7 @@ export function SessionRunner({ deck }: { deck: Deck }) {
         setWpmN((n) => n + 1);
       }
 
-      const requeue = schedule(prevState, grade).requeue;
+      const requeue = scheduleCard(prevState, grade, settings).requeue;
       const nextQueue = requeue ? [...queue, current] : queue;
       const nextIndex = index + 1;
 
@@ -94,7 +94,7 @@ export function SessionRunner({ deck }: { deck: Deck }) {
         setPhase("typing");
       }
     },
-    [current, last, markedKnown, rate, prevState, queue, index],
+    [current, last, markedKnown, rate, prevState, queue, index, settings],
   );
 
   // Tastatur im Feedback: 1–4 = Bewertung, Enter = Vorschlag.
@@ -222,6 +222,7 @@ function HintReveal({ hint }: { hint: string }) {
       ) : (
         <button
           onClick={() => setShow(true)}
+          onMouseDown={(e) => e.preventDefault()}
           className="text-muted underline hover:text-sub"
         >
           Tipp anzeigen

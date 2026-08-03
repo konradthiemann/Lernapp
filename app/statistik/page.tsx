@@ -106,6 +106,59 @@ export default function StatistikPage() {
           Einstellungen
         </h2>
         <div className="space-y-4 rounded-xl border border-border bg-surface p-5">
+          <div className="flex items-center justify-between gap-4">
+            <span className="text-sm">
+              Terminierungs-Algorithmus
+              <span className="mt-0.5 block text-xs text-muted">
+                FSRS ist genauer (modelliert Difficulty/Stability/Retrievability);
+                SM-2 ist der klassische Anki-Algorithmus.
+              </span>
+            </span>
+            <div className="flex shrink-0 overflow-hidden rounded-lg border border-border">
+              {(["fsrs", "sm2"] as const).map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => updateSettings({ scheduler: s })}
+                  className={
+                    "px-3 py-1.5 text-sm transition " +
+                    (settings.scheduler === s
+                      ? "bg-accent text-bg"
+                      : "text-muted hover:text-text")
+                  }
+                >
+                  {s === "fsrs" ? "FSRS" : "SM-2"}
+                </button>
+              ))}
+            </div>
+          </div>
+          {settings.scheduler === "fsrs" && (
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-sm">
+                Wunsch-Behaltensrate
+                <span className="mt-0.5 block text-xs text-muted">
+                  Höher = kürzere Intervalle, mehr Wiederholungen. Standard 90 %.
+                </span>
+              </span>
+              <div className="flex shrink-0 items-center gap-2">
+                <input
+                  type="number"
+                  min={80}
+                  max={97}
+                  value={Math.round(settings.desiredRetention * 100)}
+                  onChange={(e) => {
+                    const v = Number(e.target.value);
+                    if (!Number.isNaN(v))
+                      updateSettings({
+                        desiredRetention: Math.min(0.97, Math.max(0.8, v / 100)),
+                      });
+                  }}
+                  className="w-20 rounded-lg border border-border bg-bg px-2 py-1 text-right text-sm outline-none focus:border-accent"
+                />
+                <span className="text-sm text-muted">%</span>
+              </div>
+            </div>
+          )}
           <NumberSetting
             label="Neue Karten pro Session"
             value={settings.newPerSession}

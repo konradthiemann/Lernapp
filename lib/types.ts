@@ -72,15 +72,17 @@ export interface Deck {
 /** Bewertung nach dem Beantworten (Anki-artig). */
 export type Grade = "again" | "hard" | "good" | "easy";
 
-/** Spaced-Repetition-Zustand einer Karte (SM-2-Variante). */
+/** Spaced-Repetition-Zustand einer Karte (SM-2 & FSRS). */
 export interface CardState {
   reps: number; // erfolgreiche Wiederholungen in Folge
   lapses: number; // Anzahl "vergessen"
-  ease: number; // Leichtigkeitsfaktor (>= 1.3)
+  ease: number; // SM-2: Leichtigkeitsfaktor (>= 1.3)
   interval: number; // aktuelles Intervall in Tagen
   due: number; // Fälligkeit (epoch ms)
   lastReviewed?: number;
   learning: boolean; // in der Lernphase (neu/relearning)
+  stability?: number; // FSRS: Stabilität (Tage bis R=90%)
+  difficulty?: number; // FSRS: Schwierigkeit 1..10
 }
 
 /** Ein einzelnes Review-Ereignis (für Statistik). */

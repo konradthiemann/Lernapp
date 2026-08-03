@@ -10,7 +10,7 @@ import {
 } from "react";
 import { loadBundledDecks } from "./decks";
 import { normalizeDeck, parseDeck } from "./schema";
-import { newCardState, schedule } from "./srs";
+import { newCardState, scheduleCard } from "./scheduler";
 import {
   DEFAULT_SETTINGS,
   loadPersisted,
@@ -103,7 +103,7 @@ export function LearningProvider({ children }: { children: React.ReactNode }) {
       mutate((p) => {
         const ds = p.states[card.deckId] ?? {};
         const prev = ds[card.id] ?? newCardState(now);
-        const { state } = schedule(prev, grade, now);
+        const { state } = scheduleCard(prev, grade, p.settings, now);
         const log: ReviewLog = {
           cardId: card.id,
           deckId: card.deckId,
