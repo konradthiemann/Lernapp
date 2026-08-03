@@ -1,5 +1,11 @@
 # ⌨️ Tippkartei
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Railway-e2b714?logo=railway&logoColor=white)](https://lernapp-production-1a76.up.railway.app)
+[![Next.js](https://img.shields.io/badge/Next.js-14-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![Deployed on Railway](https://img.shields.io/badge/Deployed%20on-Railway-0B0D0E?logo=railway&logoColor=white)](https://railway.com)
+
 Karteikarten-Lernapp mit Monkeytype-artigem 10-Finger-Tippen. Du rufst jede
 Antwort aktiv ab und tippst sie aus — das kombiniert **aktives Abrufen** und den
 **Generation-Effekt** mit **Spaced Repetition**. Lerninhalte kommen als **JSON**.
