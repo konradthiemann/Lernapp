@@ -27,6 +27,20 @@
       "name": "MDM-/UEM-Fachwissen (allgemein)",
       "description": "Herstellerunabhängiges Grundwissen zu MDM, EMM, UEM, Apple/Android/Windows-Enrollment, Zertifikaten und DSGVO.",
       "category": "MDM-Fachwissen"
+    },
+    {
+      "id": "learning-mdm-docker",
+      "file": "learning-mdm-docker.json",
+      "name": "Learning-MDM — Docker-Grundlagen",
+      "description": "Docker-Wissen aus dem Learning-MDM-Projekt: Tool-Runner vs. Deployment, Volumes, Compose-Setup.",
+      "category": "Learning-MDM"
+    },
+    {
+      "id": "learning-mdm-symfony",
+      "file": "learning-mdm-symfony.json",
+      "name": "Learning-MDM — Symfony-Grundlagen",
+      "description": "Symfony-Wissen aus dem Learning-MDM-Projekt: Controller, Attribut-Routing, PSR-4, Console.",
+      "category": "Learning-MDM"
     }
   ]
 }
