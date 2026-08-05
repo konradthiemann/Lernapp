@@ -1,0 +1,65 @@
+{
+  "id": "learning-mdm-docker",
+  "name": "Learning-MDM — Docker-Grundlagen",
+  "description": "Docker-Wissen aus dem Learning-MDM-Projekt: Tool-Runner vs. Deployment, Volumes, Compose-Setup.",
+  "language": "de",
+  "category": "Learning-MDM",
+  "defaultMatch": "fuzzy",
+  "tags": ["docker", "learning-mdm"],
+  "cards": [
+    {
+      "id": "docker-rm-flag",
+      "prompt": "Was passiert mit einem Container aus `docker run --rm`, sobald er beendet ist?",
+      "answer": "er wird gelöscht",
+      "accept": ["gelöscht", "wird gelöscht", "automatisch gelöscht", "er wird automatisch gelöscht", "entfernt", "er wird entfernt"],
+      "match": "fuzzy",
+      "hint": "Ideal für einmalige Wegwerf-Befehle (wie npx)",
+      "explanation": "Der Container wird nach Beendigung automatisch gelöscht — ideal für einmalige Wegwerf-Befehle (wie npx).",
+      "tags": ["cli"]
+    },
+    {
+      "id": "docker-volume-mount",
+      "prompt": "Wie heißt der Mechanismus, mit dem `-v \"$PWD\":/app` das aktuelle Host-Verzeichnis im Container verfügbar macht?",
+      "answer": "Volume-Mount",
+      "accept": ["Volume Mount", "Bind Mount", "Bind-Mount", "Mount", "Volume"],
+      "match": "fuzzy",
+      "explanation": "Es mountet das aktuelle Host-Verzeichnis in den Container (/app). Dateien, die der Container dort erzeugt, bleiben auf dem Host bestehen.",
+      "tags": ["volumes"]
+    },
+    {
+      "id": "docker-npx-analogie",
+      "prompt": "Welchem npm-Werkzeug entspricht `docker run --rm composer:2 create-project …` am ehesten?",
+      "answer": "npx",
+      "match": "normalized",
+      "explanation": "Wie npx: ein Tool kurz ausführen, ohne es lokal zu installieren; danach bleibt nichts zurück außer dem Ergebnis.",
+      "tags": ["analogie"]
+    },
+    {
+      "id": "docker-toolrunner-vs-deployment",
+      "prompt": "Docker als Tool-Runner vs. Deployment-Einheit: Beim Tool-Runner liegt der Code gemountet auf dem Host — wo steckt er bei der Deployment-Einheit?",
+      "answer": "im Image",
+      "accept": ["ins Image", "im Image eingebacken", "ins Image eingebacken", "eingebacken", "Image"],
+      "match": "fuzzy",
+      "explanation": "Tool-Runner = fremdes Image führt einmal einen Befehl aus, Code liegt gemountet auf dem Host. Deployment = dein App-Code wird ins Image eingebacken und als Container betrieben.",
+      "tags": ["konzept"]
+    },
+    {
+      "id": "docker-composer-image",
+      "prompt": "Welche zwei Dinge bringt das offizielle composer:2-Image mit, sodass lokal weder PHP noch Composer installiert sein müssen?",
+      "keywords": ["PHP", "Composer"],
+      "match": "keywords",
+      "explanation": "Das offizielle composer-Docker-Image bringt PHP + Composer mit; via Volume-Mount landet das Ergebnis trotzdem lokal.",
+      "tags": ["symfony"]
+    },
+    {
+      "id": "docker-cli-plugins",
+      "prompt": "In welchem Verzeichnis legt Docker Desktop beim ersten GUI-Start Symlinks für CLI-Plugins wie `docker compose` an?",
+      "answer": "~/.docker/cli-plugins",
+      "accept": ["~/.docker/cli-plugins/", ".docker/cli-plugins", "cli-plugins"],
+      "match": "fuzzy",
+      "hint": "Ohne ersten GUI-Start fehlen Symlinks und Daemon",
+      "explanation": "Docker Desktop legt Symlinks in ~/.docker/cli-plugins/ an und startet den Daemon. Ohne ersten GUI-Start fehlt beides.",
+      "tags": ["setup"]
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "learning-mdm-symfony",
+  "name": "Learning-MDM — Symfony-Grundlagen",
+  "description": "Symfony-Wissen aus dem Learning-MDM-Projekt: Controller, Attribut-Routing, PSR-4, Console.",
+  "language": "de",
+  "category": "Learning-MDM",
+  "defaultMatch": "fuzzy",
+  "tags": ["symfony", "php", "learning-mdm"],
+  "cards": [
+    {
+      "id": "sf-abstractcontroller",
+      "prompt": "Von welcher Basisklasse erbt ein klassischer Symfony-Controller, um Helfer wie `$this->json()` zu bekommen?",
+      "answer": "AbstractController",
+      "match": "fuzzy",
+      "explanation": "Von AbstractController (Symfony\\Bundle\\FrameworkBundle\\Controller\\AbstractController).",
+      "tags": ["controller"]
+    },
+    {
+      "id": "sf-route-attribut",
+      "prompt": "Mit welchem PHP-Attribut definierst du eine Route direkt über der Controller-Methode?",
+      "answer": "#[Route]",
+      "accept": ["Route", "#[Route()]", "#Route", "Route-Attribut"],
+      "match": "fuzzy",
+      "explanation": "Mit dem Attribut #[Route('/pfad', name: '...', methods: ['GET'])] über der Controller-Methode.",
+      "tags": ["routing"]
+    },
+    {
+      "id": "sf-route-klassenebene",
+      "prompt": "Als was wirkt ein `#[Route]`-Attribut auf KLASSEN-Ebene für alle Methoden-Routes der Klasse?",
+      "answer": "Pfad-Präfix",
+      "accept": ["Präfix", "Prefix", "gemeinsames Pfad-Präfix", "als gemeinsames Präfix"],
+      "match": "fuzzy",
+      "hint": "Kein eigener Endpoint!",
+      "explanation": "Es wirkt als gemeinsames Pfad-Präfix für alle Methoden-Routes der Klasse — nicht als eigener Endpoint.",
+      "tags": ["routing"]
+    },
+    {
+      "id": "sf-json-helper",
+      "prompt": "return $this->___($data); — welche Helfer-Methode serialisiert das Array zu einer JsonResponse?",
+      "answer": "json",
+      "match": "normalized",
+      "explanation": "return $this->json($data); — serialisiert das Array/Objekt zu einer JsonResponse.",
+      "tags": ["controller"]
+    },
+    {
+      "id": "sf-debug-router",
+      "prompt": "Welcher Console-Befehl listet alle registrierten Symfony-Routen auf?",
+      "answer": "debug:router",
+      "accept": ["php bin/console debug:router", "bin/console debug:router"],
+      "match": "fuzzy",
+      "explanation": "php bin/console debug:router (im Projekt: docker compose run --rm web php bin/console debug:router).",
+      "tags": ["cli"]
+    },
+    {
+      "id": "sf-psr4",
+      "prompt": "Nach welchem Standard entspricht der Namespace `App\\Controller` dem Ordner `src/Controller/`?",
+      "answer": "PSR-4",
+      "accept": ["PSR4", "PSR 4"],
+      "match": "fuzzy",
+      "explanation": "Per PSR-4: namespace App\\Controller entspricht dem Ordner src/Controller/ — Klassenname = Dateiname.",
+      "tags": ["php"]
+    },
+    {
+      "id": "sf-routes-loader",
+      "prompt": "Welche Config-Datei sorgt per controllers-Loader dafür, dass Attribut-Routen aus src/Controller/ automatisch geladen werden?",
+      "answer": "routes.yaml",
+      "accept": ["config/routes.yaml", "routes"],
+      "match": "fuzzy",
+      "explanation": "config/routes.yaml lädt per \"controllers\"-Loader alle Attribut-Routen aus src/Controller/.",
+      "tags": ["routing"]
+    }
+  ]
+}
